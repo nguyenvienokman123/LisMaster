@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghe mỗi ngày</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mute:#6b7488;--line:#e3e6ee;--pri:#3b5bdb;--pri-ink:#fff;--ok:#2b8a3e;--okbg:#e6f4ea;--bad:#c92a2a;--badbg:#fdeaea;--hl:#fff3bf;--soft:#eef1fb}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e8ebf2;--mute:#9099ad;--line:#2a3140;--pri:#7c93ff;--pri-ink:#101320;--ok:#69db7c;--okbg:#1c3324;--bad:#ff8787;--badbg:#3a2022;--hl:#4a4320;--soft:#232a3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px}
+.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.streak{background:var(--soft);padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:4px}
+nav button{white-space:nowrap;background:transparent;border:1px solid transparent;color:var(--mute);padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit}
+nav button.on{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:21px}h3{margin:0 0 10px;font-size:17px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--pri);color:var(--pri-ink);border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.small{padding:4px 10px;font-size:14px}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+select,input[type=text],input[type=url],textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+select{width:auto}
+textarea{resize:vertical;line-height:1.6}
+label{font-size:14px;color:var(--mute)}
+.field{margin-bottom:12px}.field>label{display:block;margin-bottom:4px}
+.player{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.player .big{padding:12px 22px;font-size:17px}
+input[type=range]{width:100%;margin-top:10px}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.steps button{background:var(--card);color:var(--mute);border:1px solid var(--line);padding:10px 4px;font-size:14px}
+.steps button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.step{display:none}.step.on{display:block}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-top:8px;font-weight:500}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.q{margin-bottom:18px}
+.res{margin-top:14px;line-height:2}
+.res .ok{color:var(--ok)}.res .miss{color:var(--bad);text-decoration:underline wavy;font-weight:700}.res .extra{color:var(--mute);text-decoration:line-through}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}.bar>i{display:block;height:100%;background:var(--ok)}
+.sent{padding:6px 8px;border-radius:8px;margin-bottom:4px}
+.sent.cur{background:var(--hl)}
+.sent .play{background:var(--soft);color:var(--pri);padding:0 8px;margin-right:6px;font-size:13px;border-radius:6px}
+.w{cursor:pointer;border-bottom:1px dotted var(--mute)}.w:hover{background:var(--soft)}.w.saved{background:var(--hl);border-bottom-color:var(--bad)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--mute)}
+.heat{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:4px;overflow-x:auto;padding:4px 0}
+.heat i{border-radius:4px;background:var(--soft)}.heat i.l1{background:#9bb0ff}.heat i.l2{background:#5c7cfa}.heat i.l3{background:#3b5bdb}.heat i.nil{background:transparent}
+.avatar{width:28px;height:28px;border-radius:50%}
+.sync{font-size:13px;color:var(--mute)}
+.flash{text-align:center;padding:30px 10px;font-size:26px;font-weight:700}
+.sub{font-size:15px;color:var(--mute);font-weight:400}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 28px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12.5px}
+code{background:var(--soft);padding:1px 5px;border-radius:5px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr}.steps button{font-size:12px}}
+.cz{display:inline-block;width:auto;background:var(--bg);color:var(--ink);border:1px solid var(--pri);border-bottom-width:2px;border-radius:6px;padding:1px 6px;margin:0 2px;font:inherit;font-weight:600;text-align:center}
+.cz.ok{background:var(--okbg);border-color:var(--ok)}.cz.bad{background:var(--badbg);border-color:var(--bad)}
+.czAns{color:var(--ok);font-weight:700;font-size:14px}
+.mk{cursor:pointer;border-radius:4px;padding:0 2px}.mk:hover{background:var(--soft)}.mk.on{background:var(--hl);outline:1px solid var(--pri)}
+input[type=date]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+details summary{cursor:pointer;color:var(--pri);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">🎧 Nghe mỗi ngày</div>
+    <div class="right"><span class="streak" id="streak">🔥 0 ngày</span><span id="auth"></span></div>
+  </div>
+  <nav id="tabs">
+    <button data-tab="today">Hôm nay</button>
+    <button data-tab="library">Thư viện</button>
+    <button data-tab="add">Thêm bài</button>
+    <button data-tab="vocab">Từ vựng</button>
+    <button data-tab="progress">Tiến độ</button>
+  </nav>
+  <main id="view"></main>
+</div>
+<div id="toast"></div>
+
+<dialog id="setup">
+  <h3>Cài đặt đăng nhập Google (Firebase)</h3>
+  <p class="note" style="margin-top:0">Chưa cấu hình Firebase nên trang đang lưu tiến độ ngay trên trình duyệt này. Làm các bước sau để đồng bộ giữa các thiết bị:</p>
+  <ol>
+    <li>Vào <code>console.firebase.google.com</code>, tạo project, rồi thêm <b>Web app</b> (biểu tượng &lt;/&gt;) và copy đoạn <code>firebaseConfig</code>.</li>
+    <li>Dán vào biến <code>FIREBASE_CONFIG</code> ở đầu phần &lt;script&gt; trong file này.</li>
+    <li><b>Authentication</b> → Sign-in method → bật <b>Google</b>. Ở tab Settings → <b>Authorized domains</b>, thêm tên miền bạn dùng để chạy trang (<code>localhost</code> có sẵn).</li>
+    <li><b>Firestore Database</b> → Create database → tab <b>Rules</b>, dán:
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == uid;
+    }
+  }
+}</pre></li>
+    <li>(Tuỳ chọn) Để audio bạn tải lên cũng đồng bộ: bật <b>Storage</b>, đặt <code>USE_STORAGE = true</code> và dùng rules:
+<pre>service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/{allPaths=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == uid;
+    }
+  }
+}</pre></li>
+    <li>Chạy trang qua <b>http(s)</b> (Firebase Hosting, GitHub Pages hoặc <code>localhost</code>). Mở bằng <code>file://</code> sẽ không đăng nhập được.</li>
+  </ol>
+  <div class="row" style="justify-content:flex-end"><button data-act="closeSetup">Đóng</button></div>
+</dialog>
+
+<script type="module">
+/* =====================================================================
+   CẤU HÌNH FIREBASE: dán firebaseConfig của bạn vào đây
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const USE_STORAGE = false; // true nếu đã bật Firebase Storage (audio tải lên sẽ đồng bộ giữa các máy)
+/* ===================================================================== */
+
+const configured = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+/* ---------- Bài học có sẵn (đọc bằng giọng máy của trình duyệt) ---------- */
+const BUILTIN = [
+{id:'b1',title:'Morning routine',level:'A2',text:"I wake up at six o'clock every morning. First, I drink a glass of water and stretch for five minutes. Then I take a shower and get dressed. For breakfast, I usually have bread with eggs and a cup of tea. After that, I walk to the bus stop. The bus comes at seven fifteen, and I get to work at eight. I like my mornings because they are quiet and calm.",
+ questions:[{q:'What time does the speaker wake up?',o:['Five','Six','Seven','Eight'],a:1},{q:'What does the speaker have for breakfast?',o:['Rice and fish','Bread with eggs and tea','Only coffee','Noodle soup'],a:1}]},
+{id:'b2',title:'At the coffee shop',level:'A2',text:"Good morning! What can I get for you? I would like a medium latte, please. Would you like anything to eat? Yes, I'll have a chocolate muffin. That will be six dollars and fifty cents. Here you go. Thank you. Your drink will be ready in a few minutes. Please take a seat, and we will bring it to your table.",
+ questions:[{q:'What drink does the customer order?',o:['A tea','A latte','A juice','A water'],a:1},{q:'How much is the total?',o:['$5.50','$6.00','$6.50','$7.50'],a:2}]},
+{id:'b3',title:'Weekend plans',level:'A2',text:"This weekend, I am going to visit my grandmother. She lives in a small village about two hours from the city. On Saturday morning, we will cook lunch together, and in the afternoon, we will work in her garden. On Sunday, my cousins are coming to visit, so we plan to have a big family dinner. I am really looking forward to it because I have not seen them for months.",
+ questions:[{q:'How far away does the grandmother live?',o:['Thirty minutes','One hour','Two hours','Five hours'],a:2},{q:'Who is coming on Sunday?',o:['Friends','Cousins','Neighbours','Teachers'],a:1}]},
+{id:'b4',title:'Learning a new language',level:'B1',text:"Learning a new language takes time, but small daily steps make a big difference. Many learners try to study for three hours on weekends and then do nothing for the rest of the week. Experts suggest that twenty minutes every day works much better, because your brain needs regular practice to remember new words. It also helps to use the language in real situations, such as watching videos, chatting with friends online, or even talking to yourself while cooking.",
+ questions:[{q:'What do experts suggest?',o:['Three hours on weekends','Twenty minutes every day','Only studying grammar','Studying at night'],a:1},{q:'Why does daily practice work better?',o:['It is cheaper','The brain needs regular practice','Teachers prefer it','Books are shorter'],a:1}]},
+{id:'b5',title:'A trip to the market',level:'B1',text:"Last Sunday, I went to the local market to buy vegetables for the week. It was crowded, and everyone seemed to be in a hurry. I started with the tomatoes, but they looked too soft, so I chose carrots and green beans instead. A friendly seller gave me a free bunch of herbs because I was a regular customer. When I got home, I realized I had forgotten to buy onions, so I had to go out again.",
+ questions:[{q:'Why did the speaker not buy tomatoes?',o:['Too expensive','They looked too soft','They were sold out','The speaker dislikes them'],a:1},{q:'What did the seller give the speaker?',o:['Free herbs','A discount','A bag','Onions'],a:0}]},
+{id:'b6',title:'Working from home',level:'B1',text:"Working from home has become common in recent years. Many people enjoy saving time on travel and having a flexible schedule. However, some find it difficult to separate work from personal life. When the office is also your living room, it is easy to keep checking emails late at night. To avoid this, try to set a fixed finishing time and create a small workspace that you only use for work.",
+ questions:[{q:'What problem do some people have?',o:['Too much travel','Separating work from personal life','No internet','High costs'],a:1},{q:'What is one tip given?',o:['Work in bed','Set a fixed finishing time','Check email more often','Stop working'],a:1}]},
+{id:'b7',title:'Staying healthy',level:'B1',text:"Staying healthy does not have to be complicated. Try to walk for thirty minutes a day, eat more fruit and vegetables, and drink enough water. Getting enough sleep is just as important, but many adults sleep less than seven hours a night. If you find it hard to start, choose one habit and practice it for two weeks before adding another. Small changes are easier to keep than big promises.",
+ questions:[{q:'How much walking is suggested per day?',o:['Ten minutes','Thirty minutes','One hour','Two hours'],a:1},{q:'How long should you practice one habit first?',o:['One week','Two weeks','Four weeks','Six weeks'],a:1}]},
+{id:'b8',title:'The rise of electric cars',level:'B2',text:"Electric cars have moved from a niche product to a mainstream choice in only a decade. Falling battery prices, stricter emission rules, and a growing network of charging stations have all played a part. Nevertheless, concerns remain. Many drivers worry about how far a car can travel on a single charge, and the production of batteries raises questions about mining and recycling. Analysts expect these challenges to ease as technology improves, but the transition will not happen overnight.",
+ questions:[{q:'Which is NOT mentioned as a reason for growth?',o:['Falling battery prices','Stricter emission rules','More charging stations','Cheaper petrol'],a:3},{q:'What do many drivers worry about?',o:['Colour choices','Range on a single charge','Speed limits','Insurance'],a:1}]},
+{id:'b9',title:'Why sleep matters',level:'B2',text:"Sleep is often treated as a luxury, yet research shows it is essential for both body and mind. During deep sleep, the brain organizes memories and clears away waste that builds up during the day. People who regularly sleep less than six hours are more likely to struggle with concentration, mood swings, and even weakened immunity. Surprisingly, the quality of sleep matters as much as the quantity, so keeping a regular schedule and avoiding screens before bed can help considerably.",
+ questions:[{q:'What does the brain do during deep sleep?',o:['Burns fat','Organizes memories and clears waste','Grows taller','Stops working'],a:1},{q:'What can help improve sleep?',o:['A regular schedule and fewer screens','More coffee','Sleeping late on weekends','Loud music'],a:0}]},
+{id:'b10',title:'Small habits, big change',level:'B2',text:"Many people set ambitious goals at the start of a year, only to abandon them within weeks. The problem is rarely a lack of motivation; it is usually that the goal is too vague or too large. A more effective approach is to make the habit so small that it feels almost silly, such as reading a single page or doing two push-ups. Once the routine is established, you can gradually increase the difficulty. Over months, these tiny steps accumulate into remarkable results.",
+ questions:[{q:'Why do people abandon their goals?',o:['Lack of money','The goal is too vague or large','Too much free time','No friends'],a:1},{q:'What does the speaker suggest?',o:['Make the habit very small','Set bigger goals','Wait until motivated','Quit early'],a:0}]}
+];
+
+/* ---------- Tiện ích ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dkey(new Date());
+const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const clean=o=>JSON.parse(JSON.stringify(o));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+function readLS(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch{return d}}
+
+/* ---------- Trạng thái ---------- */
+const LS='listen_daily_state_v1', LP='listen_daily_prefs_v1';
+const blank=()=>({completed:{},vocab:[],lessons:[],marks:{},plan:{mode:'auto',perDay:1,review:'spaced',days:{},rev:{}},updatedAt:0});
+let state=Object.assign(blank(),readLS(LS,{}));
+let prefs=Object.assign({level:'all',source:'all',rate:1,voice:''},readLS(LP,{}));
+const savePrefs=()=>localStorage.setItem(LP,JSON.stringify(prefs));
+let applyingRemote=false;
+function save(){
+  state.updatedAt=Date.now();
+  localStorage.setItem(LS,JSON.stringify(state));
+  scheduleCloud();
+  updateHeader();
+}
+
+/* ---------- Bài học ---------- */
+const allLessons=()=>[...BUILTIN,...state.lessons];
+function pool(){
+  let a=allLessons();
+  if(prefs.source==='builtin')a=a.filter(l=>!l.custom);
+  if(prefs.source==='custom')a=a.filter(l=>l.custom);
+  if(prefs.level!=='all')a=a.filter(l=>l.level===prefs.level);
+  return a.length?a:allLessons();
+}
+function splitSentences(t){
+  return t.replace(/\s+/g,' ').trim().replace(/([.!?]["')\]]*)\s+/g,'$1\u0001').split('\u0001').map(s=>s.trim()).filter(Boolean);
+}
+const normW=r=>r.toLowerCase().replace(/\u2019/g,"'").replace(/^'+|'+$/g,'');
+function toks(s){const out=[];const re=/[A-Za-z0-9\u2019']+/g;let m;while((m=re.exec(s))){const n=normW(m[0]);if(n)out.push({raw:m[0],norm:n})}return out}
+function diff(ref,usr){
+  const n=ref.length,m=usr.length;
+  const dp=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=ref[i].norm===usr[j].norm?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const ops=[];let i=0,j=0;
+  while(i<n&&j<m){
+    if(ref[i].norm===usr[j].norm){ops.push(['ok',ref[i].raw]);i++;j++}
+    else if(dp[i+1][j]>=dp[i][j+1]){ops.push(['miss',ref[i].raw]);i++}
+    else{ops.push(['extra',usr[j].raw]);j++}
+  }
+  while(i<n)ops.push(['miss',ref[i++].raw]);
+  while(j<m)ops.push(['extra',usr[j++].raw]);
+  return {ops,ok:dp[0][0]};
+}
+
+/* ---------- Tiến độ / chuỗi ngày ---------- */
+const has=k=>(state.completed[k]||[]).length>0;
+function streak(){
+  const d=new Date();let n=0;
+  if(!has(dkey(d)))d.setDate(d.getDate()-1);
+  while(has(dkey(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function updateHeader(){$('#streak').textContent=`🔥 ${streak()} ngày`}
+
+/* ---------- IndexedDB (audio tải lên, lưu trên máy này) ---------- */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('listen_daily',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbPut(k,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('audio','readwrite');t.objectStore('audio').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const r=db.transaction('audio').objectStore('audio').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbDel(k){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('audio','readwrite');t.objectStore('audio').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+
+/* ---------- Firebase: đăng nhập Google + đồng bộ ---------- */
+const cloud={ready:false,error:false,user:null,db:null,auth:null,storage:null,A:null,F:null,S:null,ref:null,unsub:null,status:''};
+function setStatus(s){cloud.status=s;const el=$('#syncStatus');if(el)el.textContent=s}
+async function initCloud(){
+  if(!configured){renderAuth();return}
+  renderAuth();
+  try{
+    const base='https://www.gstatic.com/firebasejs/10.14.1/';
+    const mods=[import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')];
+    if(USE_STORAGE)mods.push(import(base+'firebase-storage.js'));
+    const [app,auth,fs,st]=await Promise.all(mods);
+    const a=app.initializeApp(FIREBASE_CONFIG);
+    cloud.A=auth;cloud.F=fs;cloud.auth=auth.getAuth(a);cloud.db=fs.getFirestore(a);
+    if(st){cloud.S=st;cloud.storage=st.getStorage(a)}
+    cloud.ready=true;
+    auth.onAuthStateChanged(cloud.auth,onUser);
+  }catch(e){console.error(e);cloud.error=true;toast('Không tải được Firebase, đang dùng chế độ offline')}
+  renderAuth();
+}
+async function onUser(user){
+  cloud.user=user;
+  if(cloud.unsub){cloud.unsub();cloud.unsub=null}
+  renderAuth();
+  if(!user)return;
+  const {doc,getDoc,setDoc,onSnapshot}=cloud.F;
+  const ref=doc(cloud.db,'users',user.uid);cloud.ref=ref;
+  try{
+    setStatus('Đang đồng bộ…');
+    const snap=await getDoc(ref);
+    if(snap.exists()&&snap.data().state)state=mergeState(state,snap.data().state);
+    localStorage.setItem(LS,JSON.stringify(state));
+    await setDoc(ref,{state:clean(state),updatedAt:Date.now()});
+    setStatus('Đã đồng bộ ✓');
+    updateHeader();refreshAfterSync();
+    cloud.unsub=onSnapshot(ref,s=>{
+      if(s.metadata.hasPendingWrites||!s.exists())return;
+      const remote=s.data().state;
+      if(!remote||(remote.updatedAt||0)<=(state.updatedAt||0))return;
+      applyingRemote=true;
+      state=Object.assign(blank(),remote);
+      localStorage.setItem(LS,JSON.stringify(state));
+      applyingRemote=false;
+      setStatus('Đã đồng bộ ✓');updateHeader();refreshAfterSync();
+    },e=>setStatus('Lỗi đồng bộ: '+(e.code||e.message)));
+  }catch(e){
+    console.error(e);
+    setStatus(e.code==='permission-denied'?'Lỗi: kiểm tra Firestore Rules':'Lỗi đồng bộ: '+(e.code||e.message));
+  }
+}
+function mergeState(a,b){
+  const out=blank();
+  const dates=new Set([...Object.keys(a.completed||{}),...Object.keys(b.completed||{})]);
+  dates.forEach(d=>{
+    const m=new Map();
+    [...(a.completed?.[d]||[]),...(b.completed?.[d]||[])].forEach(e=>{const key=e.id+(e.rev?'~r':''),o=m.get(key);if(!o||(e.acc??-1)>(o.acc??-1))m.set(key,e)});
+    out.completed[d]=[...m.values()];
+  });
+  const vm=new Map();
+  [...(a.vocab||[]),...(b.vocab||[])].forEach(v=>{const k=String(v.word).toLowerCase();const o=vm.get(k);if(!o||(v.meaning&&!o.meaning))vm.set(k,v)});
+  out.vocab=[...vm.values()];
+  const lm=new Map();
+  [...(a.lessons||[]),...(b.lessons||[])].forEach(l=>lm.set(l.id,l));
+  out.lessons=[...lm.values()];
+  out.marks=Object.assign({},b.marks||{},a.marks||{});
+  out.plan=((b.updatedAt||0)>(a.updatedAt||0)?b.plan:a.plan)||a.plan||b.plan||out.plan;
+  out.updatedAt=Date.now();
+  return out;
+}
+function scheduleCloud(){
+  if(!cloud.user||!cloud.ref||applyingRemote)return;
+  setStatus('Đang đồng bộ…');
+  clearTimeout(scheduleCloud.t);
+  scheduleCloud.t=setTimeout(async()=>{
+    try{await cloud.F.setDoc(cloud.ref,{state:clean(state),updatedAt:Date.now()});setStatus('Đã đồng bộ ✓')}
+    catch(e){console.error(e);setStatus('Lỗi đồng bộ: '+(e.code||e.message))}
+  },700);
+}
+async function login(){
+  if(!configured){$('#setup').showModal();return}
+  if(!cloud.ready){toast('Firebase chưa sẵn sàng, thử lại sau giây lát');return}
+  try{await cloud.A.signInWithPopup(cloud.auth,new cloud.A.GoogleAuthProvider())}
+  catch(e){
+    if(e.code==='auth/unauthorized-domain')toast('Tên miền này chưa được thêm vào Authorized domains');
+    else if(e.code!=='auth/popup-closed-by-user')toast('Đăng nhập lỗi: '+(e.code||e.message));
+  }
+}
+const logout=()=>cloud.A.signOut(cloud.auth).then(()=>toast('Đã đăng xuất'));
+function renderAuth(){
+  const el=$('#auth');
+  if(!configured){el.innerHTML='<button class="small ghost" data-act="login">Đăng nhập Google</button>';return}
+  if(!cloud.ready&&!cloud.error){el.innerHTML='<span class="sync">Đang tải…</span>';return}
+  if(cloud.error){el.innerHTML='<span class="sync">Offline</span>';return}
+  if(!cloud.user){el.innerHTML='<button class="small" data-act="login">Đăng nhập Google</button>';return}
+  const u=cloud.user;
+  el.innerHTML=`<span class="row" style="gap:8px">${u.photoURL?`<img class="avatar" referrerpolicy="no-referrer" src="${esc(u.photoURL)}" alt="">`:''}<span><span style="font-size:14px;font-weight:600">${esc((u.displayName||u.email||'').split(' ').slice(-1)[0])}</span><br><span class="sync" id="syncStatus">${esc(cloud.status)}</span></span><button class="small ghost" data-act="logout">Thoát</button></span>`;
+}
+
+/* ---------- Trình phát ---------- */
+let P=null;
+const synth=window.speechSynthesis;
+function newPlayer(L,sents){return {L,sents,mode:'tts',audio:null,idx:0,playing:false,token:0,loop:false,acc:null,quizC:0,quizN:0,blobUrl:null,note:''}}
+function enVoices(){return synth?synth.getVoices().filter(v=>/^en/i.test(v.lang)):[]}
+function getVoice(){return enVoices().find(v=>v.voiceURI===prefs.voice)||null}
+function stopAll(){
+  if(synth)synth.cancel();
+  if(P){P.token++;P.playing=false;if(P.audio){P.audio.pause();P.audio.removeAttribute('src');P.audio.load()}if(P.blobUrl)URL.revokeObjectURL(P.blobUrl)}
+  if(rec&&rec.state==='recording')rec.stop();
+}
+function setCur(k){$$('.sent').forEach(e=>e.classList.toggle('cur',+e.dataset.i===k))}
+function uiPlay(){const b=$('#pPlay');if(b&&P)b.textContent=P.playing?'⏸ Dừng':'▶ Nghe'}
+function speakFrom(i,single){
+  if(!synth){toast('Trình duyệt không hỗ trợ giọng đọc');return}
+  synth.cancel();
+  const token=++P.token;P.playing=true;uiPlay();
+  const v=getVoice();
+  const next=k=>{
+    if(token!==P.token)return;
+    if(k>=P.sents.length){
+      if(P.loop&&!single){next(0);return}
+      P.playing=false;P.idx=0;setCur(-1);uiPlay();return;
+    }
+    const u=new SpeechSynthesisUtterance(P.sents[k]);
+    u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=prefs.rate;
+    u.onstart=()=>{if(token===P.token){P.idx=k;setCur(k)}};
+    u.onend=()=>{if(token!==P.token)return;if(single){P.playing=false;uiPlay()}else next(k+1)};
+    u.onerror=()=>{if(token===P.token){P.playing=false;uiPlay()}};
+    synth.speak(u);
+  };
+  next(i);
+}
+function togglePlay(){
+  if(!P)return;
+  if(P.mode==='audio'){P.audio.paused?P.audio.play().catch(()=>{}):P.audio.pause();return}
+  if(P.playing){P.token++;synth.cancel();P.playing=false;uiPlay()}
+  else speakFrom(P.idx>=P.sents.length?0:P.idx);
+}
+function stepBack(){
+  if(!P)return;
+  if(P.mode==='audio'){P.audio.currentTime=Math.max(0,P.audio.currentTime-5)}
+  else speakFrom(Math.max(0,P.idx-1));
+}
+const fmt=t=>isFinite(t)?`${Math.floor(t/60)}:${pad(Math.floor(t%60))}`:'0:00';
+function renderPlayer(){
+  const el=$('#player');if(!el||!P)return;
+  const a=P.mode==='audio';
+  el.innerHTML=`
+  <div class="player">
+    <button class="big" id="pPlay">▶ Nghe</button>
+    <button class="ghost" id="pBack">${a?'⟲ 5 giây':'⏮ Câu trước'}</button>
+    <select id="pRate" title="Tốc độ">${[0.6,0.75,0.9,1,1.15,1.3].map(r=>`<option value="${r}" ${r===prefs.rate?'selected':''}>${r}x</option>`).join('')}</select>
+    <label><input type="checkbox" id="pLoop" ${P.loop?'checked':''}> Lặp</label>
+    ${a?'':`<select id="pVoice" title="Giọng đọc"><option value="">Giọng mặc định</option>${enVoices().map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===prefs.voice?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>`}
+  </div>
+  ${a?`<input type="range" id="pSeek" min="0" max="1000" value="0"><div class="note row between"><span id="pT">0:00</span><span id="pD">0:00</span></div>`:''}
+  <div class="note">${a?'🎙 Đang dùng file audio của bài.':'🤖 Đang dùng giọng đọc của trình duyệt (Text-to-Speech). Bấm ▶ ở từng câu trong phần Chính tả/Transcript để nghe riêng câu đó.'} ${esc(P.note)}</div>`;
+  $('#pPlay').onclick=togglePlay;
+  $('#pBack').onclick=stepBack;
+  $('#pRate').onchange=e=>{prefs.rate=+e.target.value;savePrefs();if(P.mode==='audio')P.audio.playbackRate=prefs.rate;else if(P.playing)speakFrom(P.idx)};
+  $('#pLoop').onchange=e=>{P.loop=e.target.checked;if(P.audio)P.audio.loop=P.loop};
+  const vs=$('#pVoice');if(vs)vs.onchange=e=>{prefs.voice=e.target.value;savePrefs();if(P.playing)speakFrom(P.idx)};
+  if(a){
+    const au=P.audio,sk=$('#pSeek');
+    sk.oninput=()=>{if(isFinite(au.duration))au.currentTime=au.duration*sk.value/1000};
+    au.ontimeupdate=()=>{if(isFinite(au.duration)){sk.value=au.currentTime/au.duration*1000;$('#pT').textContent=fmt(au.currentTime)}};
+    au.onloadedmetadata=()=>{const d=$('#pD');if(d)d.textContent=fmt(au.duration)};
+    if(isFinite(au.duration))$('#pD').textContent=fmt(au.duration);
+  }
+  uiPlay();
+}
+async function setupAudio(){
+  const mine=P,L=P.L;let src=null;
+  if((L.audioType==='url'||L.audioType==='storage')&&L.audioUrl)src=L.audioUrl;
+  else if(L.audioType==='file'){
+    const b=await idbGet(L.id).catch(()=>null);
+    if(P!==mine)return;
+    if(b){src=mine.blobUrl=URL.createObjectURL(b)}
+    else mine.note='Audio của bài này chỉ lưu trên máy đã tải lên, nên đang dùng giọng máy.';
+  }
+  if(src){
+    const a=new Audio();a.preload='metadata';a.src=src;a.playbackRate=prefs.rate;a.loop=mine.loop;
+    a.onplay=()=>{mine.playing=true;uiPlay()};
+    a.onpause=()=>{mine.playing=false;uiPlay()};
+    a.onerror=()=>{if(P!==mine)return;mine.mode='tts';mine.audio=null;mine.note='Không tải được audio, đã chuyển sang giọng máy.';renderPlayer();renderSentTools()};
+    mine.audio=a;mine.mode='audio';
+  }
+  renderPlayer();renderSentTools();
+}
+
+/* ---------- Điều hướng ---------- */
+let view='today',curId=null;
+function setTabs(active){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===active))}
+function go(name,arg,opts){
+  stopAll();P=null;view=name;
+  if(name==='today')return viewToday();
+  if(name==='lesson')return openLesson(arg,'library',opts);
+  setTabs(name);window.scrollTo({top:0});
+  ({library:viewLibrary,add:viewAdd,vocab:viewVocab,progress:viewProgress})[name]();
+}
+function refreshAfterSync(){
+  if(view==='lesson'||view==='add')return;
+  go(view);
+}
+
+/* ---------- Thư viện ---------- */
+function viewLibrary(){
+  const done=new Set(Object.values(state.completed).flat().map(e=>e.id));
+  const tl=todayLesson();
+  $('#view').innerHTML=`
+  <div class="card">
+    <h3>Bài hằng ngày</h3>
+    <p class="note" style="margin-top:0">Kế hoạch tự động chỉ lấy bài chưa nghe thuộc nhóm bên dưới (xem tab Hôm nay). Bài ưu tiên hôm nay: <b>${esc(tl.title)}</b> (${tl.level}).</p>
+    <div class="row">
+      <label>Trình độ <select id="fLevel">${[['all','Tất cả'],['A2','A2'],['B1','B1'],['B2','B2']].map(([v,t])=>`<option value="${v}" ${prefs.level===v?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label>Nguồn <select id="fSource">${[['all','Có sẵn + của tôi'],['builtin','Chỉ bài có sẵn'],['custom','Chỉ bài của tôi']].map(([v,t])=>`<option value="${v}" ${prefs.source===v?'selected':''}>${t}</option>`).join('')}</select></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tất cả bài (${allLessons().length})</h3>
+    ${allLessons().map(l=>`
+    <div class="item">
+      <div><b>${esc(l.title)}</b> ${done.has(l.id)?'✅':''}<div class="meta" style="margin:2px 0 0"><span class="badge">${esc(l.level)}</span><span class="badge">${l.custom?'Của tôi':'Có sẵn'}</span><span class="badge">${l.audioType&&l.audioType!=='none'?'🎙 Audio':'🤖 Giọng máy'}</span></div></div>
+      <div class="row"><button class="small" data-act="open" data-id="${esc(l.id)}">Học</button>${done.has(l.id)?`<button class="small ghost" data-act="revAdd" data-id="${esc(l.id)}">↻ Ôn</button>`:''}${l.custom?`<button class="small danger" data-act="delLesson" data-id="${esc(l.id)}">Xóa</button>`:''}</div>
+    </div>`).join('')}
+  </div>`;
+  $('#fLevel').onchange=e=>{prefs.level=e.target.value;savePrefs();viewLibrary()};
+  $('#fSource').onchange=e=>{prefs.source=e.target.value;savePrefs();viewLibrary()};
+}
+async function delLesson(id){
+  const L=state.lessons.find(l=>l.id===id);if(!L||!confirm(`Xóa bài "${L.title}"?`))return;
+  state.lessons=state.lessons.filter(l=>l.id!==id);delete state.marks[id];
+  idbDel(id).catch(()=>{});
+  if(L.storagePath&&cloud.storage){try{await cloud.S.deleteObject(cloud.S.ref(cloud.storage,L.storagePath))}catch{}}
+  save();viewLibrary();toast('Đã xóa');
+}
+
+/* ---------- Thêm bài ---------- */
+function viewAdd(){
+  $('#view').innerHTML=`
+  <form class="card" id="addForm">
+    <h3>Thêm bài nghe của bạn</h3>
+    <div class="field"><label>Tiêu đề</label><input type="text" id="aTitle" required maxlength="80" placeholder="Ví dụ: Podcast tuần này"></div>
+    <div class="field"><label>Trình độ</label><select id="aLevel"><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select></div>
+    <div class="field"><label>Transcript (văn bản của bài nghe)</label><textarea id="aText" rows="9" required placeholder="Dán nội dung tiếng Anh vào đây. Muốn từ nào thành chỗ trống thì bao bằng dấu sao, ví dụ: I *usually* wake up at six."></textarea>
+      <div class="row" style="margin-top:6px"><button type="button" class="small ghost" data-act="tNorm">🧹 Chuẩn hóa</button><button type="button" class="small ghost" data-act="tSuggest">🎯 Gợi ý từ cần điền</button><button type="button" class="small ghost" data-act="tClear">Xóa dấu *</button></div>
+      <div id="aCheck" class="note"></div>
+      <details class="note" style="margin-top:6px"><summary>Quy tắc nhập transcript</summary><ol style="padding-left:20px;margin:6px 0">
+        <li>Mỗi đoạn hoặc lượt thoại một dòng; mỗi câu kết thúc bằng <code>. ? !</code> (dòng thiếu dấu sẽ tự thêm dấu chấm).</li>
+        <li>Chỉ dán tiếng Anh, không chèn chú thích tiếng Việt vào giữa.</li>
+        <li>Mốc giờ <code>[00:12]</code> và nhãn người nói đầu dòng (<code>A:</code>, <code>Tom:</code>) sẽ tự bị bỏ.</li>
+        <li>Mỗi câu nên ≤ 35 từ, cả bài ≥ 30 từ để chép chính tả và điền từ có ý nghĩa.</li>
+        <li>Từ làm chỗ trống: bao bằng <code>*dấu sao*</code>. Nên chọn danh/động/tính/trạng từ có từ 3 chữ trở lên, khoảng 10-20% số từ, 1-2 từ mỗi câu, tránh số và tên riêng.</li>
+        <li>Không đánh dấu cũng được: bài điền từ sẽ dùng chế độ Ngẫu nhiên, hoặc bấm 🎯 để máy gợi ý rồi bạn chỉnh lại.</li></ol></details></div>
+    <div class="field"><label>Nguồn âm thanh</label>
+      <div class="row">
+        <label><input type="radio" name="aMode" value="none" checked> Giọng máy đọc transcript</label>
+        <label><input type="radio" name="aMode" value="file"> Tải file audio</label>
+        <label><input type="radio" name="aMode" value="url"> Dán link audio</label>
+      </div>
+    </div>
+    <div class="field" id="aFileBox" hidden><input type="file" id="aFile" accept="audio/*"><div class="note">${USE_STORAGE&&cloud.user?'File sẽ được tải lên Firebase Storage và đồng bộ giữa các thiết bị.':'File được lưu trên trình duyệt của máy này. Muốn nghe trên máy khác, hãy dùng link audio hoặc bật Firebase Storage (USE_STORAGE).'}</div></div>
+    <div class="field" id="aUrlBox" hidden><input type="url" id="aUrl" placeholder="https://…/bai-nghe.mp3"><div class="note">Dùng link mp3 trực tiếp từ nguồn công khai hoặc có giấy phép (VOA Learning English, LibriVox, Common Voice…). Link phải cho phép phát công khai.</div></div>
+    <button type="submit">Lưu bài</button>
+  </form>`;
+  const sync=()=>{const m=$('input[name=aMode]:checked').value;$('#aFileBox').hidden=m!=='file';$('#aUrlBox').hidden=m!=='url'};
+  $$('input[name=aMode]').forEach(r=>r.onchange=sync);
+  $('#addForm').onsubmit=addLesson;$('#aText').oninput=updateCheck;
+}
+async function addLesson(e){
+  e.preventDefault();
+  const title=$('#aTitle').value.trim(),P0=parseTranscript($('#aText').value),text=P0.text,mode=$('input[name=aMode]:checked').value;
+  if(text.length<10){toast('Transcript quá ngắn');return}
+  const L={id:'c_'+Date.now().toString(36),title,level:$('#aLevel').value,text,audioType:'none',custom:true,created:today()};
+  const btn=$('#addForm button[type=submit]');btn.disabled=true;
+  try{
+    if(mode==='url'){
+      const u=$('#aUrl').value.trim();
+      if(!/^https?:\/\//i.test(u)){toast('Link audio không hợp lệ');btn.disabled=false;return}
+      L.audioType='url';L.audioUrl=u;
+    }else if(mode==='file'){
+      const f=$('#aFile').files[0];
+      if(!f){toast('Hãy chọn file audio');btn.disabled=false;return}
+      if(cloud.user&&cloud.storage){
+        try{
+          const {ref,uploadBytes,getDownloadURL}=cloud.S;
+          const path=`users/${cloud.user.uid}/audio/${L.id}-${f.name.replace(/[^\w.-]/g,'_')}`;
+          const r=ref(cloud.storage,path);
+          toast('Đang tải audio lên…');
+          await uploadBytes(r,f);
+          L.audioUrl=await getDownloadURL(r);L.audioType='storage';L.storagePath=path;
+        }catch(err){console.error(err);await idbPut(L.id,f);L.audioType='file';L.fileName=f.name;toast('Không tải lên Storage được, đã lưu trên máy này')}
+      }else{await idbPut(L.id,f);L.audioType='file';L.fileName=f.name}
+    }
+    state.lessons.push(L);if(P0.marks.length)state.marks[L.id]=P0.marks;save();
+    toast('Đã thêm bài ✓');go('lesson',L.id);
+  }catch(err){console.error(err);toast('Lỗi khi lưu bài');btn.disabled=false}
+}
+
+/* ---------- Màn hình học ---------- */
+function wrapWords(s){
+  let out='',last=0,m;const re=/[A-Za-z\u2019']+/g;
+  const saved=new Set(state.vocab.map(v=>String(v.word).toLowerCase()));
+  while((m=re.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    const n=normW(m[0]);
+    out+=n?`<span class="w${saved.has(n)?' saved':''}" data-w="${esc(n)}">${esc(m[0])}</span>`:esc(m[0]);
+    last=m.index+m[0].length;
+  }
+  return out+esc(s.slice(last));
+}
+function openLesson(id,from,opts){opts=opts||{};
+  const L=allLessons().find(l=>l.id===id);
+  if(!L){go('library');return}
+  stopAll();view='lesson';curId=id;
+  setTabs(opts.from==='today'?'today':'library');
+  window.scrollTo({top:0});
+  const sents=splitSentences(L.text);
+  P=newPlayer(L,sents);P.rev=!!opts.rev;
+  const Q=L.questions||[];
+  $('#view').innerHTML=`
+  <div class="card">
+    <div class="row between"><div><h2>${esc(L.title)}</h2><div class="meta"><span class="badge">${esc(L.level)}</span><span class="badge">${L.custom?'Bài của tôi':'Bài có sẵn'}</span>${P.rev?'<span class="badge">↻ Ôn lại</span>':schedule(1)[0].ids.includes(id)?'<span class="badge">Bài hôm nay</span>':''}</div></div>
+    <div class="row"><button class="ghost small" data-act="tab" data-tab="today">📅 Hôm nay</button><button class="ghost small" data-act="tab" data-tab="library">☰ Thư viện</button></div></div>
+    <div id="player"></div>
+  </div>
+  <div class="steps" id="steps">
+    <button class="on" data-act="step" data-n="1">1. Nghe hiểu</button>
+    <button data-act="step" data-n="2">2. Chính tả</button>
+    <button data-act="step" data-n="3">3. Transcript</button>
+    <button data-act="step" data-n="4">4. Điền từ</button>
+    <button data-act="step" data-n="5">5. Nhại theo</button>
+  </div>
+
+  <section class="card step on" id="s1">
+    <h3>Bước 1: Nghe, chưa xem transcript</h3>
+    ${Q.length?Q.map((q,qi)=>`<div class="q"><b>${qi+1}. ${esc(q.q)}</b>${q.o.map((o,oi)=>`<button class="opt" data-act="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div>`).join('')+'<div id="quizRes" class="note"></div>'
+    :'<p class="note" style="margin:0">Bài này chưa có câu hỏi. Hãy nghe 1-2 lần và thử tóm tắt ý chính bằng lời của bạn, rồi sang bước 2.</p>'}
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button data-act="step" data-n="2">Sang bước 2 →</button></div>
+  </section>
+
+  <section class="card step" id="s2">
+    <h3>Bước 2: Chép chính tả</h3>
+    <p class="note" style="margin-top:0">Nghe và gõ lại những gì bạn nghe được. Nghe lại thoải mái, đừng nhìn transcript trước.</p>
+    <div id="sentTools"></div>
+    <textarea id="dict" rows="7" placeholder="Gõ nội dung bạn nghe được…" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px"><button data-act="dictCheck">Kiểm tra</button></div>
+    <div id="dictRes"></div>
+  </section>
+
+  <section class="card step" id="s3">
+    <h3>Bước 3: Đối chiếu transcript</h3>
+    <p class="note" style="margin-top:0">Bấm vào một từ để lưu vào sổ từ vựng (bấm lại để bỏ lưu). Hãy tự hỏi: vì sao mình nghe sai chỗ này?</p>
+    <div id="tr">${sents.map((s,i)=>`<div class="sent" data-i="${i}"><span class="trPlay"></span>${wrapWords(s)}</div>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button data-act="step" data-n="4">Sang bước 4 →</button></div>
+  </section>
+
+  <section class="card step" id="s4">
+    <h3>Bước 4: Nghe và điền từ còn thiếu</h3>
+    <p class="note" style="margin-top:0">Nghe bài (trình phát ở đầu trang hoặc nút 🔊), rồi gõ những từ còn thiếu vào chỗ trống. Nhấn Enter để sang ô kế tiếp.</p>
+    <div id="clozeBox"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="ghost" data-act="step" data-n="5">Sang bước 5 →</button></div>
+  </section>
+
+  <section class="card step" id="s5">
+    <h3>Bước 5: Nhại theo (shadowing)</h3>
+    <ol class="note" style="margin-top:0;padding-left:20px">
+      <li>Bật bài nghe và nói lặp lại gần như đồng thời, bắt chước ngữ điệu và cách nối âm.</li>
+      <li>Chậm lại tốc độ (0.75x) nếu chưa theo kịp, rồi tăng dần.</li>
+      <li>Ghi âm giọng bạn và so sánh với bản gốc.</li>
+    </ol>
+    <div class="row"><button class="ghost" id="recBtn" data-act="rec">🎤 Ghi âm</button><audio id="recAudio" controls hidden></audio></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <div id="sumBox" class="note"></div>
+    <button data-act="finish" style="margin-top:10px">✅ Hoàn thành bài hôm nay</button>
+  </section>`;
+  renderPlayer();renderSentTools();
+  setupAudio();czSetup();if(opts.step)setStep(opts.step);
+  if(synth&&!enVoices().length)synth.onvoiceschanged=()=>{if(P&&P.mode==='tts')renderPlayer()};
+}
+function renderSentTools(){
+  if(!P)return;
+  const tts=P.mode==='tts';
+  const box=$('#sentTools');
+  if(box)box.innerHTML=tts?`<div class="row" style="margin-bottom:10px"><span class="note">Nghe từng câu:</span>${P.sents.map((_,i)=>`<button class="small ghost" data-act="sentPlay" data-i="${i}">${i+1}</button>`).join('')}</div>`:'';
+  $$('.trPlay').forEach((el,i)=>{el.innerHTML=tts?`<button class="play" data-act="sentPlay" data-i="${i}">▶</button>`:''});
+  if(P.cz&&$('#czBody')&&$('.cz'))$$('#czBody .sent .play').forEach(b=>b.hidden=!tts);
+}
+function setStep(n){
+  $$('.step').forEach((e,i)=>e.classList.toggle('on',i+1===+n));
+  $$('#steps button').forEach((b,i)=>b.classList.toggle('on',i+1===+n));
+  if(+n===5)renderSummary();
+  window.scrollTo({top:$('#steps').offsetTop-60,behavior:'smooth'});
+}
+function renderSummary(){
+  const q=P.quizN?`Nghe hiểu: ${P.quizC}/${(P.L.questions||[]).length}`:'Nghe hiểu: chưa làm';
+  const a=P.acc!=null?`Chính tả: ${P.acc}%`:'Chính tả: chưa kiểm tra';
+  $('#sumBox').textContent=`${q} · ${a} · Điền từ: ${P.cz&&P.cz.score!=null?P.cz.score+'%':'chưa làm'}`;
+}
+function answerOpt(btn){
+  const qi=+btn.dataset.q,oi=+btn.dataset.o,q=P.L.questions[qi];
+  const group=$$(`.opt[data-q="${qi}"]`);
+  if(group.some(b=>b.disabled))return;
+  group.forEach(b=>{b.disabled=true;const o=+b.dataset.o;if(o===q.a)b.classList.add('right');else if(o===oi)b.classList.add('wrong')});
+  P.quizN++;if(oi===q.a)P.quizC++;
+  if(P.quizN===P.L.questions.length)$('#quizRes').textContent=`Kết quả: ${P.quizC}/${P.L.questions.length} câu đúng.`;
+}
+function dictCheck(){
+  const raw=$('#dict').value.trim();
+  if(!raw){toast('Hãy gõ nội dung bạn nghe được');return}
+  const ref=toks(P.L.text),usr=toks(raw);
+  const {ops,ok}=diff(ref,usr);
+  const acc=Math.round(ok/Math.max(1,ref.length)*100);
+  P.acc=acc;
+  const miss=ops.filter(o=>o[0]==='miss').length,extra=ops.filter(o=>o[0]==='extra').length;
+  $('#dictRes').innerHTML=`
+    <div class="res">
+      <b>Độ chính xác: ${acc}%</b> <span class="note">(${ok}/${ref.length} từ đúng · ${miss} thiếu/sai · ${extra} thừa)</span>
+      <div class="bar"><i style="width:${acc}%"></i></div>
+      <div>${ops.map(([t,w])=>`<span class="${t}">${esc(w)}</span>`).join(' ')}</div>
+      <div class="note"><span class="ok">xanh</span> = đúng · <span class="miss" style="text-decoration:underline wavy">đỏ</span> = từ bạn bỏ sót hoặc nghe sai · <span class="extra">gạch</span> = từ bạn gõ thừa</div>
+      <div class="row" style="margin-top:8px"><button class="small" data-act="step" data-n="3">Xem transcript →</button></div>
+    </div>`;
+}
+function toggleWord(span){
+  const w=span.dataset.w;
+  const i=state.vocab.findIndex(v=>String(v.word).toLowerCase()===w);
+  if(i>=0){state.vocab.splice(i,1);toast(`Đã bỏ "${w}"`)}
+  else{
+    const si=+span.closest('.sent').dataset.i;
+    state.vocab.push({word:w,context:P.sents[si]||'',lessonId:P.L.id,added:today(),meaning:''});
+    toast(`Đã lưu "${w}" ✓`);
+  }
+  save();
+  $$(`.w[data-w="${CSS.escape(w)}"]`).forEach(e=>e.classList.toggle('saved',i<0));
+}
+let rec=null;
+async function recToggle(){
+  const btn=$('#recBtn');
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[];rec=new MediaRecorder(s);
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=()=>{
+      s.getTracks().forEach(t=>t.stop());
+      const b=new Blob(chunks,{type:rec.mimeType});
+      const a=$('#recAudio');if(a){a.src=URL.createObjectURL(b);a.hidden=false}
+      if($('#recBtn'))$('#recBtn').textContent='🎤 Ghi âm lại';
+    };
+    rec.start();btn.textContent='⏹ Dừng ghi âm';
+  }catch{toast('Không truy cập được micro')}
+}
+function finish(){
+  const k=today();
+  const list=state.completed[k]=state.completed[k]||[];
+  const e={id:P.L.id,title:P.L.title,acc:P.acc,quiz:P.quizN?Math.round(P.quizC/(P.L.questions.length)*100):null,cloze:P.cz&&P.cz.score!=null?P.cz.score:null};if(P.rev)e.rev=true;
+  const i=list.findIndex(x=>x.id===e.id&&!!x.rev===!!e.rev);
+  if(i>=0){if((e.acc??-1)>=(list[i].acc??-1))list[i]=e}else list.push(e);
+  save();
+  toast(`Hoàn thành! 🔥 Chuỗi ${streak()} ngày`);
+  go('progress');
+}
+
+/* ---------- Từ vựng ---------- */
+let rv=null;
+function viewVocab(){
+  const v=state.vocab;
+  $('#view').innerHTML=`
+  <div class="card">
+    <div class="row between"><h3 style="margin:0">Sổ từ vựng (${v.length})</h3><button class="small" data-act="review" ${v.length?'':'disabled'}>Ôn tập</button></div>
+    ${v.length?'':'<p class="note">Chưa có từ nào. Trong bước 3 của bài học, bấm vào từ bạn muốn lưu.</p>'}
+    <div id="vlist">${[...v].reverse().map(x=>`
+      <div class="item" style="align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <b>${esc(x.word)}</b> <a class="note" target="_blank" rel="noopener" href="https://translate.google.com/?sl=en&tl=vi&text=${encodeURIComponent(x.word)}&op=translate">dịch</a> · <a class="note" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(x.word)}">Cambridge</a>
+          <div class="note">${esc(x.context)}</div>
+          <input type="text" data-act="meaning" data-w="${esc(x.word)}" value="${esc(x.meaning||'')}" placeholder="Nghĩa của từ (tự ghi)" style="margin-top:6px">
+        </div>
+        <button class="small danger" data-act="vdel" data-w="${esc(x.word)}">Xóa</button>
+      </div>`).join('')}</div>
+  </div>
+  <div id="rvBox"></div>`;
+  $$('input[data-act=meaning]').forEach(inp=>inp.onchange=()=>{
+    const it=state.vocab.find(x=>x.word===inp.dataset.w);if(it){it.meaning=inp.value.trim();save()}
+  });
+}
+function renderReview(){
+  const box=$('#rvBox');if(!rv){box.innerHTML='';return}
+  const c=rv.list[rv.i];
+  if(!c){box.innerHTML='<div class="card"><div class="flash">🎉 Xong lượt ôn tập</div></div>';return}
+  box.innerHTML=`<div class="card">
+    <div class="note">Thẻ ${rv.i+1}/${rv.list.length}</div>
+    <div class="flash">${esc(c.word)}</div>
+    ${rv.show?`<p style="text-align:center">${esc(c.meaning||'(chưa có nghĩa)')}</p><p class="note" style="text-align:center">${esc(c.context)}</p>`:''}
+    <div class="row" style="justify-content:center"><button class="ghost" data-act="rvSay">🔊 Nghe từ</button>${rv.show?'<button data-act="rvNext">Từ tiếp →</button>':'<button data-act="rvShow">Xem nghĩa</button>'}</div>
+  </div>`;
+}
+
+/* ---------- Tiến độ ---------- */
+function viewProgress(){
+  const days=Object.keys(state.completed).filter(has);
+  const entries=days.flatMap(d=>state.completed[d]);
+  const accs=entries.map(e=>e.acc).filter(x=>x!=null);
+  const avg=accs.length?Math.round(accs.reduce((a,b)=>a+b,0)/accs.length):'–';
+  let best=0,run=0;
+  [...days].sort().forEach((d,i,arr)=>{
+    if(i>0){const p=new Date(arr[i-1]+'T00:00:00'),c=new Date(d+'T00:00:00');run=Math.round((c-p)/864e5)===1?run+1:1}else run=1;
+    best=Math.max(best,run);
+  });
+  const weeks=15,now=new Date(),dow=(now.getDay()+6)%7;
+  const start=new Date(now);start.setDate(now.getDate()-dow-(weeks-1)*7);
+  let cells='';
+  for(let i=0;i<weeks*7;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    if(d>now){cells+='<i class="nil"></i>';continue}
+    const n=(state.completed[dkey(d)]||[]).length;
+    cells+=`<i class="${n?'l'+Math.min(n,3):''}" title="${dkey(d)}: ${n} bài"></i>`;
+  }
+  const recent=[...days].sort().reverse().slice(0,10);
+  $('#view').innerHTML=`
+  <div class="card">
+    <div class="grid">
+      <div class="stat"><b>🔥 ${streak()}</b><span>Chuỗi hiện tại</span></div>
+      <div class="stat"><b>${best}</b><span>Chuỗi dài nhất</span></div>
+      <div class="stat"><b>${days.length}</b><span>Ngày đã học</span></div>
+      <div class="stat"><b>${entries.length}</b><span>Bài đã hoàn thành</span></div>
+      <div class="stat"><b>${avg}${avg==='–'?'':'%'}</b><span>Chính tả trung bình</span></div>
+      <div class="stat"><b>${state.vocab.length}</b><span>Từ đã lưu</span></div>
+    </div>
+  </div>
+  <div class="card"><h3>${weeks} tuần gần nhất</h3><div class="heat">${cells}</div></div>
+  <div class="card"><h3>Gần đây</h3>
+    ${recent.length?recent.map(d=>state.completed[d].map(e=>`<div class="item"><div><b>${e.rev?'↻ ':''}${esc(e.title)}</b><div class="note">${d}</div></div><div class="note">${e.acc!=null?'Chính tả '+e.acc+'%':''}${e.quiz!=null?' · Hiểu '+e.quiz+'%':''}${e.cloze!=null?' · Điền từ '+e.cloze+'%':''}</div></div>`).join('')).join(''):'<p class="note">Chưa có bài nào hoàn thành. Bắt đầu với bài hôm nay nhé!</p>'}
+  </div>`;
+}
+
+/* ---------- Kế hoạch theo ngày + ôn lại ---------- */
+function filtered(){
+  let a=allLessons();
+  if(prefs.source==='builtin')a=a.filter(l=>!l.custom);
+  if(prefs.source==='custom')a=a.filter(l=>l.custom);
+  if(prefs.level!=='all')a=a.filter(l=>l.level===prefs.level);
+  return a;
+}
+const doneSet=()=>new Set(Object.values(state.completed).flat().filter(e=>!e.rev).map(e=>e.id));
+function undoneIds(){
+  const t=today(),done=doneSet(),man=new Set();
+  Object.entries(state.plan.days).forEach(([d,a])=>{if(d>=t)a.forEach(i=>man.add(i))});
+  return filtered().filter(l=>!done.has(l.id)&&!man.has(l.id)).map(l=>l.id);
+}
+function schedule(n){
+  const pl=state.plan,rest=undoneIds(),out=[],d=new Date(),ex=id=>allLessons().some(l=>l.id===id);
+  for(let i=0;i<n;i++){
+    const k=dkey(d),man=(pl.days[k]||[]).filter(ex),ids=[...man];
+    if(i===0)(state.completed[k]||[]).filter(e=>!e.rev&&ex(e.id)).forEach(e=>{if(!ids.includes(e.id))ids.push(e.id)});
+    if(pl.mode==='auto')while(ids.length<pl.perDay&&rest.length)ids.push(rest.shift());
+    out.push({k,ids,man});d.setDate(d.getDate()+1);
+  }
+  return out;
+}
+function todayLesson(){
+  const s=schedule(1)[0],dn=new Set((state.completed[s.k]||[]).map(e=>e.id));
+  const id=s.ids.find(i=>!dn.has(i))||s.ids[0];
+  return allLessons().find(l=>l.id===id)||pool()[dayNum()%pool().length];
+}
+function reviewDue(){
+  if(state.plan.review==='off')return [];
+  const STEPS=[1,3,7,14,30],k=today(),first={},cnt={},out=[];
+  Object.keys(state.completed).sort().forEach(d=>state.completed[d].forEach(e=>{
+    if(e.rev)cnt[e.id]=(cnt[e.id]||0)+1;else if(!(e.id in first))first[e.id]=d;
+  }));
+  for(const id in first){
+    if(!allLessons().some(l=>l.id===id))continue;
+    const n=cnt[id]||0;if(n>=STEPS.length)continue;
+    const due=new Date(first[id]+'T00:00:00');due.setDate(due.getDate()+STEPS[n]);
+    if(dkey(due)<=k)out.push(id);
+  }
+  return out;
+}
+function viewToday(){
+  setTabs('today');window.scrollTo({top:0});
+  const k=today(),pl=state.plan,S=schedule(7),ids=S[0].ids,L=id=>allLessons().find(l=>l.id===id);
+  const dn=new Set((state.completed[k]||[]).filter(e=>!e.rev).map(e=>e.id)),rd=new Set((state.completed[k]||[]).filter(e=>e.rev).map(e=>e.id));
+  const man0=new Set(S[0].man),revMan=(pl.rev[k]||[]).filter(L),revIds=[...new Set([...reviewDue(),...revMan])];
+  const ever=doneSet(),un=undoneIds().map(L),comp=allLessons().filter(l=>ever.has(l.id));
+  const dl=d=>new Date(d+'T00:00:00').toLocaleDateString('vi-VN',{weekday:'short',day:'numeric',month:'numeric'});
+  const T=id=>esc(L(id).title);
+  $('#view').innerHTML=`
+  <div class="card"><h3>📅 Bài hôm nay (${ids.filter(i=>dn.has(i)).length}/${ids.length})</h3>
+  ${ids.length?ids.map(id=>`<div class="item"><div><b>${T(id)}</b> ${dn.has(id)?'✅':''}<div class="meta" style="margin:2px 0 0"><span class="badge">${esc(L(id).level)}</span>${man0.has(id)?'<span class="badge">📌 xếp tay</span>':''}</div></div>
+    <div class="row"><button class="small" data-act="open" data-id="${esc(id)}">${dn.has(id)?'Học lại':'Học'}</button>${man0.has(id)&&!dn.has(id)?`<button class="small danger" data-act="unplan" data-k="${k}" data-id="${esc(id)}">Bỏ</button>`:''}</div></div>`).join(''):'<p class="note">Không có bài nào trong kế hoạch hôm nay 🎉 Thêm bài ở tab "Thêm bài", xếp lịch bên dưới hoặc ôn lại.</p>'}
+  </div>
+  <div class="card"><div class="row between"><h3 style="margin:0">↻ Ôn lại hôm nay</h3><label><input type="checkbox" data-act="revToggle" ${pl.review!=='off'?'checked':''}> Tự nhắc theo lịch 1-3-7-14-30 ngày</label></div>
+  ${revIds.length?revIds.map(id=>`<div class="item"><div><b>${T(id)}</b> ${rd.has(id)?'✅':''}</div><div class="row"><button class="small" data-act="open" data-id="${esc(id)}" data-rev="1" data-step="1">🎧 Nghe lại</button><button class="small" data-act="open" data-id="${esc(id)}" data-rev="1" data-step="4">✍️ Điền từ</button>${revMan.includes(id)?`<button class="small danger" data-act="revDel" data-id="${esc(id)}">✕</button>`:''}</div></div>`).join(''):'<p class="note">Chưa có bài cần ôn hôm nay.</p>'}
+  ${comp.length?`<div class="row" style="margin-top:10px"><select id="revSel">${comp.map(l=>`<option value="${esc(l.id)}">${esc(l.title)}</option>`).join('')}</select><button class="small ghost" data-act="revAdd">+ Chọn bài để ôn</button></div>`:''}
+  </div>
+  <div class="card"><h3>🗓 Chia bài theo ngày</h3>
+  <div class="row"><label>Cách chia <select id="pMode"><option value="auto" ${pl.mode==='auto'?'selected':''}>Tự động</option><option value="manual" ${pl.mode==='manual'?'selected':''}>Thủ công</option></select></label>
+  <label>Số bài/ngày <select id="pPer">${[1,2,3,4,5].map(n=>`<option ${n===pl.perDay?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <p class="note">Tự động: mỗi ngày lấy tiếp các bài <b>chưa nghe</b> (còn ${un.length} bài) theo thứ tự thư viện, bài xếp tay được ưu tiên. Thủ công: chỉ hiện bài bạn xếp lịch.</p>
+  <div class="row"><select id="pSel">${un.map(l=>`<option value="${esc(l.id)}">${esc(l.title)}</option>`).join('')}</select><input type="date" id="pDate" value="${k}" min="${k}"><button class="small" data-act="planAdd" ${un.length?'':'disabled'}>📌 Xếp lịch</button></div>
+  <h3 style="margin-top:16px">7 ngày tới</h3>
+  ${S.map(s=>`<div class="item"><div><b>${dl(s.k)}</b><div class="note">${s.ids.length?s.ids.map(i=>(s.man.includes(i)?'📌 ':'')+T(i)).join(' · '):'—'}</div></div></div>`).join('')}
+  <button class="small ghost" data-act="planReset" style="margin-top:10px">Xóa mọi lịch xếp tay</button></div>`;
+  $('#pMode').onchange=e=>{pl.mode=e.target.value;save();viewToday()};
+  $('#pPer').onchange=e=>{pl.perDay=+e.target.value;save();viewToday()};
+}
+
+/* ---------- Transcript: quy tắc nhập + chọn từ điền ---------- */
+const STOP=new Set(`a an the and or but so if then than that this these those there here of in on at to for from by with about into over after before between through during without within up down out off again once all any both each few more most other some such no nor not only own same too very can will just should now is am are was were be been being have has had having do does did doing would could might must shall may i me my we our you your he him his she her it its they them their what which who whom whose when where why how also because while until against under above below get got going go goes went come came take took make made like really still even often usually always never every much many one two three four five six seven eight nine ten first second last next yes please thank thanks well let say said says see saw know knew think thought want wanted need needed use used look looked something anything everything someone anyone everyone people thing things time day days way ways`.split(/\s+/));
+const COMMON=new Set(`good great little big small long old new young bad home house work works worked working school morning night today tomorrow yesterday week year years month water food eat ate drink friend friends family mother father love help give gave tell told ask asked find found keep kept try tried start started stop turn walk walked talk talked live lived place city car bus room door hand head eyes face life world money happy sad hard easy different important right left high low early late enough sure real part`.split(/\s+/));
+function mapSent(s,ti,fn){
+  let out='',last=0,m;const re=/[A-Za-z0-9\u2019']+/g;
+  while((m=re.exec(s))){
+    out+=esc(s.slice(last,m.index));last=m.index+m[0].length;
+    const n=normW(m[0]);if(!n){out+=esc(m[0]);continue}
+    out+=fn(m[0],n,ti++);
+  }
+  return {html:out+esc(s.slice(last)),ti};
+}
+/* Chọn ngẫu nhiên nhưng có kiểm soát độ khó: bỏ từ chức năng/từ quá cơ bản, ưu tiên từ dài hoặc có đuôi từ loại, rải đều các câu */
+function pickBlanks(text,level){
+  const hard=level==='hard',T=toks(text),cand=[];let ti=0;
+  splitSentences(text).forEach((s,si)=>{toks(s).forEach((t,j)=>{
+    const w=t.norm;ti++;
+    if(w.length<(hard?3:4)||STOP.has(w)||(!hard&&COMMON.has(w))||/[\d']/.test(w)||(j>0&&/^[A-Z]/.test(t.raw)))return;
+    cand.push({i:ti-1,si,w,s:Math.min(w.length,10)+(/(ing|ed|tion|sion|ment|ness|ly|ous|ble|ful|less|ity|ive|al)$/.test(w)?2:0)+(COMMON.has(w)?0:3)+Math.random()*4});
+  })});
+  cand.sort((a,b)=>b.s-a.s);
+  const n=Math.max(4,Math.min(30,Math.round(T.length*(hard?.18:.1)))),per={},used=new Set(),pick=[];
+  for(const c of cand){
+    if(pick.length>=n)break;
+    if(used.has(c.w)||(per[c.si]||0)>=(hard?3:2)||pick.some(p=>Math.abs(p-c.i)<3))continue;
+    pick.push(c.i);used.add(c.w);per[c.si]=(per[c.si]||0)+1;
+  }
+  return pick.sort((a,b)=>a-b);
+}
+/* Quy tắc: *từ* = chỗ trống; bỏ mốc giờ [00:12] và nhãn người nói "A:"; mỗi dòng tự thêm dấu chấm nếu thiếu */
+function parseTranscript(raw){
+  let t=String(raw).replace(/\r/g,'').replace(/[\[(]\d{1,2}:\d{2}(?::\d{2})?[\])]/g,'')
+    .replace(/^\s*[A-Z][A-Za-z.]*(?: [A-Za-z.]+)?\s*:\s+/gm,'')
+    .replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,'\u2019').replace(/[\u2013\u2014]/g,' - ').replace(/[ \t]+/g,' ');
+  t=t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>/[.!?]["')\]*\u2019]*$/.test(l)?l:l+'.').join('\n');
+  let out='',last=0,ti=0,m;const marks=[],re=/\*([A-Za-z0-9\u2019']+)\*|[A-Za-z0-9\u2019']+/g;
+  while((m=re.exec(t))){
+    out+=t.slice(last,m.index);const w=m[1]||m[0];out+=w;
+    if(normW(w)){if(m[1])marks.push(ti);ti++}
+    last=m.index+m[0].length;
+  }
+  return {text:(out+t.slice(last)).replace(/\*/g,'').trim(),marks};
+}
+function markText(text,marks){
+  const ms=new Set(marks);let ti=0;
+  return text.replace(/[A-Za-z0-9\u2019']+/g,w=>normW(w)?(ms.has(ti++)?'*'+w+'*':w):w);
+}
+function checkTranscript(raw){
+  const {text,marks}=parseTranscript(raw),T=toks(text),S=splitSentences(text),w=[];
+  if(T.length<30)w.push('Transcript ngắn (<30 từ): ít chỗ để luyện chính tả và điền từ.');
+  const long=S.filter(s=>toks(s).length>35).length;if(long)w.push(`${long} câu quá dài (>35 từ), nên tách bằng dấu chấm.`);
+  if((String(raw).match(/[^\x00-\x7F\u2018\u2019\u201C\u201D\u2013\u2014\u2026]/g)||[]).length>5)w.push('Có nhiều ký tự không phải tiếng Anh, hãy kiểm tra lại văn bản.');
+  const bad=marks.filter(i=>T[i].norm.length<3||/\d/.test(T[i].norm)).length;if(bad)w.push(`${bad} từ đánh dấu quá ngắn hoặc là số, nên chọn từ nội dung.`);
+  if(marks.length>T.length*.35)w.push('Đánh dấu quá nhiều (>35%), bài điền từ sẽ quá khó.');
+  return {text,marks,words:T.length,sents:S.length,warn:w};
+}
+function updateCheck(){
+  const el=$('#aCheck');if(!el)return;const raw=$('#aText').value;
+  if(!raw.trim()){el.innerHTML='';return}
+  const c=checkTranscript(raw);
+  el.innerHTML=`📊 ${c.words} từ · ${c.sents} câu · ${c.marks.length} từ đánh dấu${c.warn.map(x=>`<div style="color:var(--bad)">⚠ ${esc(x)}</div>`).join('')}`;
+}
+
+/* ---------- Bước 4: nghe & điền từ ---------- */
+function czSetup(){
+  const box=$('#clozeBox');if(!box||!P)return;
+  const nm=(state.marks[P.L.id]||[]).length,rnd=prefs.czMode==='random',hd=prefs.czLevel==='hard';
+  box.innerHTML=`<div class="row">
+    <label>Chọn từ <select id="czMode"><option value="marked" ${rnd?'':'selected'}>Từ đã đánh dấu (${nm})</option><option value="random" ${rnd?'selected':''}>Ngẫu nhiên</option></select></label>
+    <label>Độ khó <select id="czLevel"><option value="mid" ${hd?'':'selected'}>Vừa</option><option value="hard" ${hd?'selected':''}>Khó</option></select></label>
+    <button data-act="czStart">Tạo bài điền từ</button><button class="ghost" data-act="czEdit">✏️ Chọn từ thủ công</button><button class="ghost" data-act="czPlay">🔊 Nghe / Dừng</button></div>
+    <div class="note">"Ngẫu nhiên" bỏ qua từ chức năng và từ quá cơ bản, ưu tiên từ dài, rải đều các câu, hai chỗ trống cách nhau ít nhất 3 từ. Độ khó chỉ áp dụng cho Ngẫu nhiên (Vừa ≈ 10% số từ, Khó ≈ 18%).</div><div id="czBody"></div>`;
+  $('#czMode').onchange=e=>{prefs.czMode=e.target.value;savePrefs()};
+  $('#czLevel').onchange=e=>{prefs.czLevel=e.target.value;savePrefs()};
+}
+function czStart(){
+  const mode=$('#czMode').value,idx=mode==='marked'?[...(state.marks[P.L.id]||[])]:pickBlanks(P.L.text,$('#czLevel').value);
+  if(!idx.length){toast('Bài chưa có từ đánh dấu: bấm ✏️ Chọn từ thủ công hoặc dùng Ngẫu nhiên');return}
+  P.cz={set:new Set(idx),score:null,bad:[]};renderCloze();
+}
+function renderCloze(){
+  let ti=0;const set=P.cz.set,tts=P.mode==='tts';
+  const body=P.sents.map((s,si)=>{
+    const r=mapSent(s,ti,(raw,n,i)=>set.has(i)?`<input class="cz" data-a="${esc(n)}" size="${Math.max(3,n.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="chỗ trống">`:esc(raw));
+    ti=r.ti;
+    return `<div class="sent" data-i="${si}">${tts?`<button class="play" data-act="sentPlay" data-i="${si}">▶</button>`:''}${r.html}</div>`;
+  }).join('');
+  $('#czBody').innerHTML=`<div style="margin-top:14px;line-height:2.2">${body}</div>
+  <div class="row" style="margin-top:12px"><button data-act="czCheck">Kiểm tra</button><button class="ghost" data-act="czHint">💡 Gợi ý chữ cái đầu</button><button class="ghost" data-act="czShow">👁 Hiện đáp án</button><button class="ghost" data-act="czStart">↻ Làm lại</button></div><div id="czRes"></div>`;
+}
+function czCheck(){
+  const ins=$$('.cz');if(!ins.length)return;let ok=0;P.cz.bad=[];
+  ins.forEach(el=>{
+    const good=normW(el.value.trim())===el.dataset.a,nx=el.nextElementSibling,has=nx&&nx.classList.contains('czAns');
+    el.classList.toggle('ok',good);el.classList.toggle('bad',!good);
+    if(good){ok++;if(has)nx.remove()}
+    else{P.cz.bad.push({w:el.dataset.a,si:+el.closest('.sent').dataset.i});if(!has)el.insertAdjacentHTML('afterend',`<span class="czAns"> → ${esc(el.dataset.a)}</span>`)}
+  });
+  const sc=P.cz.score=Math.round(ok/ins.length*100),nb=P.cz.bad.length;
+  $('#czRes').innerHTML=`<div class="res"><b>Điền đúng: ${ok}/${ins.length} (${sc}%)</b><div class="bar"><i style="width:${sc}%"></i></div>${nb?`<button class="small" data-act="czSave">+ Lưu ${nb} từ sai vào sổ từ vựng</button>`:'🎉 Chính xác hoàn toàn!'}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button data-act="finish">✅ Hoàn thành bài</button><button class="ghost" data-act="step" data-n="5">Sang bước 5 →</button></div>`;
+}
+function czSave(){
+  let n=0;
+  (P.cz.bad||[]).forEach(x=>{if(!state.vocab.some(v=>String(v.word).toLowerCase()===x.w)){state.vocab.push({word:x.w,context:P.sents[x.si]||'',lessonId:P.L.id,added:today(),meaning:''});n++}});
+  save();toast(`Đã lưu ${n} từ ✓`);
+}
+function czEdit(init){
+  const set=P.mk=init||new Set(state.marks[P.L.id]||[]);let ti=0;
+  const body=P.sents.map(s=>{const r=mapSent(s,ti,(raw,n,i)=>`<span class="mk${set.has(i)?' on':''}" data-ti="${i}">${esc(raw)}</span>`);ti=r.ti;return `<div class="sent">${r.html}</div>`}).join('');
+  $('#czBody').innerHTML=`<div class="note" style="margin-top:12px">Bấm vào từ để chọn / bỏ chọn làm chỗ trống.</div><div style="margin:8px 0;line-height:2.1">${body}</div>
+  <div class="row"><button class="small" data-act="czSaveMarks">💾 Lưu (<span id="mkN">${set.size}</span> từ)</button><button class="small ghost" data-act="czAuto">🎯 Gợi ý tự động</button><button class="small ghost" data-act="czClear">Bỏ hết</button></div>`;
+}
+function czSaveMarks(){
+  if(P.mk.size)state.marks[P.L.id]=[...P.mk].sort((a,b)=>a-b);else delete state.marks[P.L.id];
+  save();czSetup();toast('Đã lưu từ đánh dấu ✓');
+}
+
+/* ---------- Xử lý nút của các tính năng mới ---------- */
+function todayAct(a,b){
+  const D=b.dataset,pl=state.plan,k=today();
+  switch(a){
+  case 'open':go('lesson',D.id,{rev:!!D.rev,step:D.step,from:view});return true;
+  case 'unplan':pl.days[D.k]=(pl.days[D.k]||[]).filter(i=>i!==D.id);if(!pl.days[D.k].length)delete pl.days[D.k];save();viewToday();return true;
+  case 'revToggle':pl.review=b.checked?'spaced':'off';save();viewToday();return true;
+  case 'revAdd':{
+    const id=D.id||($('#revSel')||{}).value;if(!id)return true;
+    Object.keys(pl.rev).forEach(d=>{if(d<k)delete pl.rev[d]});
+    const l=pl.rev[k]=pl.rev[k]||[];if(!l.includes(id))l.push(id);
+    save();if(view==='today')viewToday();else toast('Đã thêm vào danh sách ôn hôm nay');return true;
+  }
+  case 'revDel':pl.rev[k]=(pl.rev[k]||[]).filter(i=>i!==D.id);save();viewToday();return true;
+  case 'planAdd':{
+    const id=$('#pSel').value,d=$('#pDate').value;
+    if(!id||!d||d<k){toast('Chọn bài và một ngày từ hôm nay trở đi');return true}
+    Object.keys(pl.days).forEach(x=>{pl.days[x]=pl.days[x].filter(i=>i!==id);if(!pl.days[x].length)delete pl.days[x]});
+    (pl.days[d]=pl.days[d]||[]).push(id);save();viewToday();return true;
+  }
+  case 'planReset':if(confirm('Xóa mọi lịch xếp tay?')){pl.days={};save();viewToday()}return true;
+  case 'tNorm':{const t=$('#aText'),p=parseTranscript(t.value);t.value=markText(p.text,p.marks);updateCheck();return true}
+  case 'tSuggest':{const t=$('#aText'),p=parseTranscript(t.value);t.value=markText(p.text,pickBlanks(p.text,'mid'));updateCheck();return true}
+  case 'tClear':{const t=$('#aText');t.value=parseTranscript(t.value).text;updateCheck();return true}
+  case 'czStart':czStart();return true;
+  case 'czEdit':czEdit();return true;
+  case 'czAuto':czEdit(new Set(pickBlanks(P.L.text,'mid')));return true;
+  case 'czClear':czEdit(new Set());return true;
+  case 'czSaveMarks':czSaveMarks();return true;
+  case 'czCheck':czCheck();return true;
+  case 'czSave':czSave();return true;
+  case 'czPlay':togglePlay();return true;
+  case 'czHint':$$('.cz').forEach(el=>{if(!el.value)el.placeholder=el.dataset.a[0]+'…'});return true;
+  case 'czShow':$$('.cz').forEach(el=>{el.value=el.dataset.a;el.classList.add('ok')});return true;
+  }
+  return false;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.classList||!e.target.classList.contains('cz'))return;
+  e.preventDefault();const a=$$('.cz'),i=a.indexOf(e.target);
+  if(a[i+1])a[i+1].focus();else czCheck();
+});
+
+/* ---------- Sự kiện chung ---------- */
+document.addEventListener('click',e=>{
+  const mk=e.target.closest('.mk');
+  if(mk&&P&&P.mk){const i=+mk.dataset.ti;P.mk.has(i)?P.mk.delete(i):P.mk.add(i);mk.classList.toggle('on',P.mk.has(i));const n=$('#mkN');if(n)n.textContent=P.mk.size;return}
+  const w=e.target.closest('.w');
+  if(w&&P&&view==='lesson'){toggleWord(w);return}
+  const t=e.target.closest('[data-tab]');
+  if(t&&!t.dataset.act){go(t.dataset.tab);return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(todayAct(a,b))return;
+  if(a==='tab')go(b.dataset.tab);
+  else if(a==='login')login();
+  else if(a==='logout')logout();
+  else if(a==='closeSetup')$('#setup').close();
+  else if(a==='open')go('lesson',b.dataset.id);
+  else if(a==='delLesson')delLesson(b.dataset.id);
+  else if(a==='step')setStep(b.dataset.n);
+  else if(a==='opt')answerOpt(b);
+  else if(a==='dictCheck')dictCheck();
+  else if(a==='sentPlay')speakFrom(+b.dataset.i,true);
+  else if(a==='rec')recToggle();
+  else if(a==='finish')finish();
+  else if(a==='vdel'){state.vocab=state.vocab.filter(v=>v.word!==b.dataset.w);save();viewVocab()}
+  else if(a==='review'){rv={list:[...state.vocab].sort(()=>Math.random()-.5),i:0,show:false};renderReview()}
+  else if(a==='rvShow'){rv.show=true;renderReview()}
+  else if(a==='rvNext'){rv.i++;rv.show=false;renderReview()}
+  else if(a==='rvSay'){const c=rv.list[rv.i];if(c&&synth){synth.cancel();const u=new SpeechSynthesisUtterance(c.word);const v=getVoice();u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=prefs.rate;synth.speak(u)}}
+});
+window.addEventListener('pagehide',()=>{if(synth)synth.cancel()});
+
+/* ---------- Khởi động ---------- */
+updateHeader();
+go('today');
+initCloud();
+</script>
+</body>
+</html>
